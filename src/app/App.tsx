@@ -1,8 +1,5 @@
-import { Counter } from '@/features/Counter/Counter';
+import { Counter } from '@/features/Counter/Counter'
 
 export const App = () => {
-  return (
-    <Counter />
-  )
+  return <Counter />
 }
-
