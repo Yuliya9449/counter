@@ -6,28 +6,57 @@ const isCorrectValues = ({ startValue, maxValue }: { startValue: number; maxValu
   return startValue >= 0 && maxValue >= 0 && startValue < maxValue
 }
 
-export type errorMessages = 'Incorrect value!' | null
+// eslint-disable-next-line react-refresh/only-export-components
+export const COUNTER_MODES = {
+  ERROR: 'Error',
+  INFO: 'Info',
+  COUNTER: 'Counter',
+} as const
+
+export type CounterMode = (typeof COUNTER_MODES)[keyof typeof COUNTER_MODES]
+
+export const errorText = 'incorrect value'
+export const infoText = 'enter values and press "set"'
 
 export const Counter = () => {
   const [startValue, setStartValue] = useState(0)
   const [maxValue, setMaxValue] = useState(5)
-  const [error, setError] = useState<errorMessages>(null)
+  const [currentValue, setCurrentValue] = useState(startValue)
+  const [mode, setMode] = useState<CounterMode>(COUNTER_MODES.COUNTER)
 
-  const onChangeStartValue = (value: number) => {
-    setStartValue(value)
-
-    if (isCorrectValues({ startValue: value, maxValue })) {
-      setError(null)
-    } else setError('Incorrect value!')
-  }
-  const onChangeMaxValue = (value: number) => {
-    setMaxValue(value)
-
-    if (isCorrectValues({ startValue, maxValue: value })) {
-      setError(null)
+  const validateAndSetMode = ({ start, max }: { start: number; max: number }) => {
+    if (isCorrectValues({ startValue: start, maxValue: max })) {
+      setMode(COUNTER_MODES.INFO)
     } else {
-      setError('Incorrect value!')
+      setMode(COUNTER_MODES.ERROR)
     }
+  }
+
+  const changeStartValue = (value: number) => {
+    setStartValue(value)
+    validateAndSetMode({ start: value, max: maxValue })
+  }
+
+  const changeMaxValue = (value: number) => {
+    setMaxValue(value)
+    validateAndSetMode({ start: startValue, max: value })
+  }
+
+  const changeModeToCounter = () => {
+    if (isCorrectValues({ startValue, maxValue })) {
+      setMode(COUNTER_MODES.COUNTER)
+      setCurrentValue(startValue)
+    }
+  }
+
+  const increment = () => {
+    if (currentValue < maxValue) {
+      setCurrentValue(currentValue + 1)
+    }
+  }
+
+  const reset = () => {
+    setCurrentValue(startValue)
   }
 
   return (
@@ -35,11 +64,18 @@ export const Counter = () => {
       <CounterSettings
         startValue={startValue}
         maxValue={maxValue}
-        onChangeStartValue={onChangeStartValue}
-        onChangeMaxValue={onChangeMaxValue}
-        error={error}
+        onChangeStartValue={changeStartValue}
+        onChangeMaxValue={changeMaxValue}
+        onChangeModeToCounter={changeModeToCounter}
+        mode={mode}
       />
-      <CounterDisplay />
+      <CounterDisplay
+        mode={mode}
+        maxValue={maxValue}
+        currentValue={currentValue}
+        onIncrement={increment}
+        onReset={reset}
+      />
     </>
   )
 }

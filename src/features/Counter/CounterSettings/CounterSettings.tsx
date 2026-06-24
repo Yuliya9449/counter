@@ -1,5 +1,5 @@
 import { SettingsInput } from '@/common/SettingsInput/SettingsInput'
-import type { errorMessages } from '@/features/Counter/Counter'
+import { COUNTER_MODES, type CounterMode } from '@/features/Counter/Counter'
 import { Button } from '@/common/Button/Button'
 
 type Props = {
@@ -7,11 +7,20 @@ type Props = {
   maxValue: number
   onChangeStartValue: (value: number) => void
   onChangeMaxValue: (value: number) => void
-  error: errorMessages
+  onChangeModeToCounter: () => void
+  mode: CounterMode
 }
 
-export const CounterSettings = ({ startValue, maxValue, onChangeStartValue, onChangeMaxValue, error }: Props) => {
-  const setButtonClickHandler = () => {}
+export const CounterSettings = ({
+  startValue,
+  maxValue,
+  onChangeStartValue,
+  onChangeMaxValue,
+  onChangeModeToCounter,
+  mode,
+}: Props) => {
+  const isError = mode === COUNTER_MODES.ERROR
+  const isInfo = mode === COUNTER_MODES.INFO
 
   return (
     <div>
@@ -20,11 +29,17 @@ export const CounterSettings = ({ startValue, maxValue, onChangeStartValue, onCh
         label={'start value'}
         name={'startValue'}
         onChange={onChangeStartValue}
-        error={error}
+        error={isError}
       />
-      <SettingsInput value={maxValue} label={'max value'} name={'maxValue'} onChange={onChangeMaxValue} error={error} />
+      <SettingsInput
+        value={maxValue}
+        label={'max value'}
+        name={'maxValue'}
+        onChange={onChangeMaxValue}
+        error={isError}
+      />
       <div>
-        <Button onClick={setButtonClickHandler} disabled={!!error}>
+        <Button onClick={onChangeModeToCounter} disabled={!isInfo}>
           Set
         </Button>
       </div>

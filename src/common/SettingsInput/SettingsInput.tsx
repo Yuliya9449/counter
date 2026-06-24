@@ -1,12 +1,11 @@
 import styles from './settingsInput.module.css'
-import type { errorMessages } from '@/features/Counter/Counter'
 
 type Props = {
   label: string
   value: number
   onChange: (value: number) => void
   name: string
-  error: errorMessages
+  error: boolean
 }
 
 export const SettingsInput = ({ label, value, name, onChange, error }: Props) => {
@@ -15,7 +14,6 @@ export const SettingsInput = ({ label, value, name, onChange, error }: Props) =>
       <span className={styles.text}>{label}: </span>
       <input
         className={`${styles.input} ${error ? styles.error : ''}`}
-        // className={styles.input}
         type="number"
         value={value}
         name={name}
