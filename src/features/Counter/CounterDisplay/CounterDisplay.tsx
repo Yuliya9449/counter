@@ -3,7 +3,7 @@ import { COUNTER_MODES, type CounterMode, errorText, infoText } from '@/features
 
 type Props = {
   maxValue: number
-  currentValue: number
+  currentValue: number | null
   mode: CounterMode
   onIncrement: () => void
   onReset: () => void
