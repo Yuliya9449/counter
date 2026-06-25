@@ -1,23 +1,36 @@
 import { Button } from '@/common/Button/Button'
-import { COUNTER_MODES, type CounterMode, errorText, infoText } from '@/features/Counter/Counter'
+import { COUNTER_MODES, type CounterData, type CounterMode, errorText, infoText } from '@/features/Counter/Counter'
+import { useState } from 'react'
 
 type Props = {
-  maxValue: number
-  currentValue: number | null
+  settings: CounterData
   mode: CounterMode
-  onIncrement: () => void
-  onReset: () => void
 }
 
-export const CounterDisplay = ({ maxValue, currentValue, mode, onIncrement, onReset }: Props) => {
+export const CounterDisplay = ({ settings, mode }: Props) => {
+  const [currentValue, setCurrentValue] = useState<number | null>(
+    mode === COUNTER_MODES.COUNTER ? settings.startValue : null,
+  )
+
   const getDisplayContent = () => {
     if (mode === COUNTER_MODES.ERROR) return errorText
     if (mode === COUNTER_MODES.INFO) return infoText
     return currentValue
   }
 
+  const incrementHandler = () => {
+    if (currentValue === null) return
+    if (currentValue < settings.maxValue) {
+      setCurrentValue(currentValue + 1)
+    }
+  }
+
+  const resetHandler = () => {
+    setCurrentValue(settings.startValue)
+  }
+
   const isCounterMode = mode === COUNTER_MODES.COUNTER
-  const isMaxValue = currentValue === maxValue
+  const isMaxValue = currentValue === settings.maxValue
 
   return (
     <>
@@ -25,10 +38,10 @@ export const CounterDisplay = ({ maxValue, currentValue, mode, onIncrement, onRe
         <span>{getDisplayContent()}</span>
       </div>
       <div>
-        <Button onClick={onIncrement} disabled={!isCounterMode || isMaxValue}>
+        <Button onClick={incrementHandler} disabled={!isCounterMode || isMaxValue}>
           inc
         </Button>
-        <Button onClick={onReset} disabled={!isCounterMode}>
+        <Button onClick={resetHandler} disabled={!isCounterMode}>
           reset
         </Button>
       </div>

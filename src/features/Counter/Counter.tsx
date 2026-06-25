@@ -3,7 +3,7 @@ import { CounterSettings } from '@/features/Counter/CounterSettings/CounterSetti
 import { CounterDisplay } from '@/features/Counter/CounterDisplay/CounterDisplay'
 
 export type CounterMode = (typeof COUNTER_MODES)[keyof typeof COUNTER_MODES]
-export type StoredData = { startValue: number; maxValue: number }
+export type CounterData = { startValue: number; maxValue: number }
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const COUNTER_MODES = {
@@ -16,19 +16,19 @@ const isCorrectValues = ({ startValue, maxValue }: { startValue: number; maxValu
   return startValue >= 0 && maxValue >= 0 && startValue < maxValue
 }
 
-const isStoredDataCorrect = (data: unknown): data is StoredData => {
+const isStoredDataCorrect = (data: unknown): data is CounterData => {
   return (
     typeof data === 'object' &&
     data !== null &&
     'startValue' in data &&
     'maxValue' in data &&
-    typeof (data as StoredData).startValue === 'number' &&
-    typeof (data as StoredData).maxValue === 'number'
+    typeof data.startValue === 'number' &&
+    typeof data.maxValue === 'number'
   )
 }
 
-const getInitialData = (): StoredData => {
-  const defaultData: StoredData = { startValue: 0, maxValue: 10 }
+const getInitialData = (): CounterData => {
+  const defaultData: CounterData = { startValue: 0, maxValue: 10 }
 
   try {
     const storedData = JSON.parse(localStorage.getItem('counter') ?? 'null')
@@ -47,7 +47,6 @@ export const infoText = 'enter values and press "set"'
 
 export const Counter = () => {
   const [settings, setSettings] = useState(getInitialData)
-  const [currentValue, setCurrentValue] = useState<number | null>(null)
   const [mode, setMode] = useState<CounterMode>(COUNTER_MODES.INFO)
 
   const validateAndSetMode = ({ start, max }: { start: number; max: number }) => {
@@ -64,8 +63,6 @@ export const Counter = () => {
       validateAndSetMode({ start: value, max: prev.maxValue })
       return newSettings
     })
-
-    if (currentValue !== null) setCurrentValue(null)
   }
 
   const changeMaxValue = (value: number) => {
@@ -74,28 +71,14 @@ export const Counter = () => {
       validateAndSetMode({ start: prev.startValue, max: value })
       return newSettings
     })
-
-    if (currentValue !== null) setCurrentValue(null)
   }
 
   const changeModeToCounter = () => {
     if (isCorrectValues(settings)) {
       setMode(COUNTER_MODES.COUNTER)
-      setCurrentValue(settings.startValue)
 
       localStorage.setItem('counter', JSON.stringify(settings))
     }
-  }
-
-  const increment = () => {
-    if (currentValue === null) return
-    if (currentValue < settings.maxValue) {
-      setCurrentValue(currentValue + 1)
-    }
-  }
-
-  const reset = () => {
-    setCurrentValue(settings.startValue)
   }
 
   return (
@@ -108,13 +91,7 @@ export const Counter = () => {
         onChangeModeToCounter={changeModeToCounter}
         mode={mode}
       />
-      <CounterDisplay
-        mode={mode}
-        maxValue={settings.maxValue}
-        currentValue={currentValue}
-        onIncrement={increment}
-        onReset={reset}
-      />
+      <CounterDisplay key={`${settings.startValue}-${settings.maxValue}-${mode}`} mode={mode} settings={settings} />
     </>
   )
 }
