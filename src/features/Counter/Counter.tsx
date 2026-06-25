@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CounterSettings } from '@/features/Counter/CounterSettings/CounterSettings'
 import { CounterDisplay } from '@/features/Counter/CounterDisplay/CounterDisplay'
+import styles from './Counter.module.css'
 
 export type CounterMode = (typeof COUNTER_MODES)[keyof typeof COUNTER_MODES]
 export type CounterData = { startValue: number; maxValue: number }
@@ -82,7 +83,7 @@ export const Counter = () => {
   }
 
   return (
-    <>
+    <main className={styles.counter}>
       <CounterSettings
         startValue={settings.startValue}
         maxValue={settings.maxValue}
@@ -92,6 +93,6 @@ export const Counter = () => {
         mode={mode}
       />
       <CounterDisplay key={`${settings.startValue}-${settings.maxValue}-${mode}`} mode={mode} settings={settings} />
-    </>
+    </main>
   )
 }

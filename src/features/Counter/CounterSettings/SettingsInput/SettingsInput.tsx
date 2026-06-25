@@ -1,4 +1,4 @@
-import styles from './settingsInput.module.css'
+import styles from './SettingsInput.module.css'
 
 type Props = {
   label: string
@@ -10,7 +10,7 @@ type Props = {
 
 export const SettingsInput = ({ label, value, name, onChange, error }: Props) => {
   return (
-    <label className={styles.container}>
+    <label className={styles.inputsContainer}>
       <span className={styles.text}>{label}: </span>
       <input
         className={`${styles.input} ${error ? styles.error : ''}`}

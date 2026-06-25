@@ -1,4 +1,6 @@
-import { Button } from '@/common/Button/Button'
+import styles from './CounterDisplay.module.css'
+import commonStyles from '@/common/styles/styles.module.css'
+import { Button } from '@/common/components/Button/Button'
 import { COUNTER_MODES, type CounterData, type CounterMode, errorText, infoText } from '@/features/Counter/Counter'
 import { useState } from 'react'
 
@@ -30,14 +32,19 @@ export const CounterDisplay = ({ settings, mode }: Props) => {
   }
 
   const isCounterMode = mode === COUNTER_MODES.COUNTER
+  const isErrorMode = mode === COUNTER_MODES.ERROR
   const isMaxValue = currentValue === settings.maxValue
 
   return (
-    <>
-      <div>
-        <span>{getDisplayContent()}</span>
+    <section className={commonStyles.container}>
+      <div className={styles.display}>
+        <span
+          className={`${styles.displayText} ${isMaxValue ? styles.maxValue : ''} ${isErrorMode ? styles.error : ''}`}
+        >
+          {getDisplayContent()}
+        </span>
       </div>
-      <div>
+      <div className={commonStyles.buttonsWrapper}>
         <Button onClick={incrementHandler} disabled={!isCounterMode || isMaxValue}>
           inc
         </Button>
@@ -45,6 +52,6 @@ export const CounterDisplay = ({ settings, mode }: Props) => {
           reset
         </Button>
       </div>
-    </>
+    </section>
   )
 }

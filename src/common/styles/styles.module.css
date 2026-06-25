@@ -1,0 +1,20 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 16px;
+  background-color: var(--color-bg-dark);
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  box-shadow: var(--shadow-glow);
+  min-width: 320px;
+  min-height: 240px;
+
+  width: 48%;
+}
+
+.buttonsWrapper {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
